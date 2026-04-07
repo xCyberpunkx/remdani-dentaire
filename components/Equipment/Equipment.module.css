@@ -1,0 +1,193 @@
+.equipmentSection {
+  padding: 8rem 0;
+  background-color: var(--background-color);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background accent */
+.equipmentSection::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, var(--primary-light) 0%, rgba(255,255,255,0) 70%);
+  transform: translateX(-50%);
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.badge {
+  display: inline-block;
+  background-color: white;
+  color: var(--primary-blue);
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-xl);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--primary-light);
+}
+
+.header h2 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  margin-bottom: 1.25rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 992px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto auto;
+  }
+}
+
+.card {
+  position: relative;
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: 3rem;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 992px) {
+  .largeCard {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 4rem;
+    padding: 4rem;
+  }
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -10px rgba(0, 123, 255, 0.1);
+  border-color: #bae6fd;
+}
+
+.iconWrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-lg);
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  color: var(--primary-blue);
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 992px) {
+  .largeCard .iconWrapper {
+    margin-bottom: 0;
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+  }
+}
+
+.card:hover .iconWrapper {
+  background: var(--primary-blue);
+  color: white;
+}
+
+.svgIcon {
+  width: 40px;
+  height: 40px;
+}
+
+@media (min-width: 992px) {
+  .largeCard .svgIcon {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+}
+
+.cardContent h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+@media (min-width: 992px) {
+  .largeCard .cardContent h3 {
+    font-size: 2rem;
+  }
+}
+
+.cardContent p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media (min-width: 992px) {
+  .largeCard .cardContent p {
+    font-size: 1.125rem;
+  }
+}
+
+/* Elegant glow effect inside card on hover */
+.glowEffect {
+  position: absolute;
+  right: -20%;
+  bottom: -40%;
+  width: 200px;
+  height: 200px;
+  background: var(--primary-blue);
+  filter: blur(80px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card:hover .glowEffect {
+  opacity: 0.08;
+}
